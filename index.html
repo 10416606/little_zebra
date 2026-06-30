@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>小青蛙形声字探秘课堂</title>
+<style>
+:root{
+  --green:#19a66a;
+  --deep:#08794f;
+  --mint:#e9fff3;
+  --blue:#eaf6ff;
+  --yellow:#fff4c7;
+  --pink:#ffe9f0;
+  --text:#243b35;
+  --card:#ffffff;
+  --shadow:0 18px 50px rgba(0,80,45,.16);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 12% 5%, #fff7b8 0 8%, transparent 18%),
+    radial-gradient(circle at 88% 10%, #b9f3ff 0 7%, transparent 18%),
+    linear-gradient(160deg,#dffbea 0%,#eaf6ff 46%,#fff7da 100%);
+  overflow-x:hidden;
+}
+.bg-bubble{position:fixed;border-radius:50%;opacity:.45;filter:blur(1px);z-index:-1;animation:float 7s ease-in-out infinite}
+.b1{width:120px;height:120px;background:#99f0c8;left:-35px;top:130px}
+.b2{width:170px;height:170px;background:#ffe488;right:-60px;top:310px;animation-delay:1s}
+.b3{width:90px;height:90px;background:#a9dcff;left:20px;bottom:80px;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-18px) scale(1.04)}}
+.app{
+  width:min(960px,100%);
+  margin:0 auto;
+  padding:16px 14px 92px;
+}
+.hero{
+  position:relative;
+  min-height:220px;
+  border-radius:32px;
+  padding:26px 22px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#10a96b,#36d48a);
+  color:white;
+  box-shadow:var(--shadow);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;
+  background:rgba(255,255,255,.18)
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.38);
+  padding:7px 12px;border-radius:999px;font-size:14px;
+}
+h1{font-size:clamp(28px,8vw,50px);line-height:1.05;margin:18px 0 10px;letter-spacing:.5px}
+.hero p{font-size:17px;line-height:1.7;margin:0;max-width:620px}
+.frog{
+  position:absolute;right:20px;bottom:12px;font-size:82px;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.18));
+  animation:jump 1.9s ease-in-out infinite;
+}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.panel{
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:28px;
+  padding:20px;
+  margin-top:16px;
+  box-shadow:var(--shadow);
+}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+h2{margin:0;font-size:22px}
+.pill{font-size:13px;background:#eefcf4;color:#08794f;border-radius:999px;padding:7px 10px;white-space:nowrap}
+.progress-wrap{margin-top:16px}
+.progress-label{display:flex;justify-content:space-between;font-size:13px;color:#57726b;margin-bottom:7px}
+.progress{height:12px;background:#e9eee9;border-radius:999px;overflow:hidden}
+.bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#20c878,#ffe45c);transition:.45s}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(180deg,rgba(238,250,245,.98),rgba(238,250,245,.82))}
+.tab{
+  border:none;border-radius:18px;padding:11px 7px;background:#fff;color:#25634e;
+  box-shadow:0 8px 20px rgba(0,80,45,.10);font-weight:700;font-size:14px
+}
+.tab.active{background:linear-gradient(145deg,#15a86b,#34cf86);color:white}
+.word-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.word-card{
+  position:relative;overflow:hidden;
+  min-height:132px;border-radius:24px;padding:16px;
+  background:linear-gradient(145deg,#ffffff,#f2fff7);
+  border:1px solid #d9f5e5;
+  box-shadow:0 10px 24px rgba(30,120,78,.10);
+  cursor:pointer;transition:.18s;
+}
+.word-card:active{transform:scale(.97)}
+.big-word{font-size:48px;font-weight:900;color:#0f8f5c;line-height:1}
+.pinyin{font-size:15px;color:#6a8079;margin-top:5px}
+.parts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.part{font-size:12px;border-radius:999px;padding:5px 8px;background:#eafcf2;color:#09764e}
+.mean{font-size:14px;line-height:1.5;margin-top:10px;color:#3d5c54}
+.tap{position:absolute;right:12px;top:12px;background:#fff0bf;color:#8a6200;font-size:12px;padding:5px 8px;border-radius:999px}
+.teacher{
+  display:flex;gap:12px;align-items:flex-start;
+  background:linear-gradient(145deg,#fff9d9,#fff);
+  border-radius:22px;padding:14px;margin:12px 0;border:1px solid #ffed9a
+}
+.avatar{font-size:42px}
+.teacher div:last-child{line-height:1.7}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{
+  border:none;border-radius:16px;padding:12px 16px;font-weight:800;color:white;
+  background:linear-gradient(145deg,#17a76a,#2ed184);
+  box-shadow:0 8px 18px rgba(20,150,95,.24);
+}
+.btn.secondary{background:linear-gradient(145deg,#58a6ff,#7ec8ff)}
+.btn.warn{background:linear-gradient(145deg,#ffb02e,#ffd45c);color:#654200}
+.quiz-card{
+  display:none;border-radius:24px;padding:18px;margin-top:12px;background:#fff;border:1px solid #e7efe9;
+  box-shadow:0 10px 24px rgba(30,120,78,.10)
+}
+.quiz-card.show{display:block;animation:rise .25s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.question{font-size:19px;font-weight:900;line-height:1.5}
+.option{
+  width:100%;text-align:left;margin-top:10px;padding:14px 15px;border-radius:18px;border:2px solid #e5eee9;background:#fff;font-size:16px
+}
+.option.correct{border-color:#26c475;background:#eafff2}
+.option.wrong{border-color:#ff7b7b;background:#fff0f0}
+.feedback{min-height:28px;margin-top:12px;font-weight:800}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.match-item{
+  padding:14px;border-radius:18px;background:#fff;border:2px solid #e5eee9;text-align:center;font-weight:800;
+}
+.match-item.selected{border-color:#19a66a;background:#eafff2}
+.match-item.done{background:#eef5ef;color:#8a9690;border-color:#dce5df}
+.certificate{
+  text-align:center;padding:24px;border-radius:26px;
+  background:linear-gradient(145deg,#fff7c7,#fff,#e9fff3);
+  border:3px dashed #ffc83d;
+}
+.medal{font-size:72px}
+.bottom-nav{
+  position:fixed;left:50%;bottom:12px;transform:translateX(-50%);
+  width:min(680px,calc(100% - 24px));
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;
+  background:rgba(255,255,255,.75);backdrop-filter:blur(16px);
+  padding:8px;border-radius:24px;box-shadow:0 12px 36px rgba(0,50,30,.20);z-index:10
+}
+.bottom-nav button{
+  border:none;border-radius:18px;padding:11px 4px;background:#fff;color:#247052;font-weight:800
+}
+.bottom-nav button.active{background:#19a66a;color:#fff}
+.hidden{display:none}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100}
+.confetti i{position:absolute;width:10px;height:16px;background:#ffd84d;top:-20px;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(680deg)}}
+@media (min-width:720px){
+  .word-grid{grid-template-columns:repeat(4,1fr)}
+  .hero{min-height:260px;padding:36px}
+  .frog{font-size:118px;right:45px}
+}
+</style>
+</head>
+<body>
+<div class="bg-bubble b1"></div><div class="bg-bubble b2"></div><div class="bg-bubble b3"></div>
+<div class="confetti" id="confetti"></div>
+
+<main class="app">
+  <section class="hero">
+    <span class="badge">🐸 一年级下册《小青蛙》课后拓展</span>
+    <h1>形声字<br>探秘课堂</h1>
+    <p>跟着小青蛙闯关：认一认、点一点、选一选、配一配，发现汉字里的小秘密！</p>
+    <div class="frog">🐸</div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showSection('learn',this)">认字</button>
+    <button class="tab" onclick="showSection('rule',this)">规律</button>
+    <button class="tab" onclick="showSection('game',this)">闯关</button>
+    <button class="tab" onclick="showSection('award',this)">奖励</button>
+  </div>
+
+  <section class="panel" id="learn">
+    <div class="title-row">
+      <h2>第一关：点击认字</h2>
+      <span class="pill">点字可发音</span>
+    </div>
+    <div class="teacher"><div class="avatar">🐸</div><div><b>小青蛙说：</b>这些字都有一个共同朋友——“青”。有的表示水，有的表示天气，有的表示心情。点一点，听一听！</div></div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>学习进度</span><span id="progressText">0%</span></div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+    </div>
+    <div class="word-grid" id="wordGrid"></div>
+  </section>
+
+  <section class="panel hidden" id="rule">
+    <div class="title-row">
+      <h2>第二关：发现规律</h2>
+      <span class="pill">形旁表义 声旁表音</span>
+    </div>
+    <div class="teacher"><div class="avatar">🔍</div><div><b>小发现：</b>形声字常常由“形旁”和“声旁”组成。形旁提示意思，声旁提示读音。</div></div>
+    <div class="word-grid">
+      <div class="word-card"><div class="big-word">清</div><div class="parts"><span class="part">氵：和水有关</span><span class="part">青：提示读音</span></div><p class="mean">清水、清澈，所以有三点水。</p></div>
+      <div class="word-card"><div class="big-word">晴</div><div class="parts"><span class="part">日：和太阳有关</span><span class="part">青：提示读音</span></div><p class="mean">晴天有太阳，所以有日字旁。</p></div>
+      <div class="word-card"><div class="big-word">情</div><div class="parts"><span class="part">忄：和心有关</span><span class="part">青：提示读音</span></div><p class="mean">心情、感情，和心有关。</p></div>
+      <div class="word-card"><div class="big-word">睛</div><div class="parts"><span class="part">目：和眼睛有关</span><span class="part">青：提示读音</span></div><p class="mean">眼睛要用“目”字旁。</p></div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="game">
+    <div class="title-row">
+      <h2>第三关：闯关挑战</h2>
+      <span class="pill" id="scorePill">得分 0</span>
+    </div>
+    <div id="quizBox"></div>
+
+    <div class="quiz-card show" id="matchBox">
+      <div class="question">配一配：把形旁和它表示的意思连起来</div>
+      <p style="color:#60746e">先点左边，再点右边。</p>
+      <div class="match-grid">
+        <div>
+          <div class="match-item" data-left="water" onclick="selectMatch(this,'left')">氵</div>
+          <div class="match-item" data-left="sun" onclick="selectMatch(this,'left')">日</div>
+          <div class="match-item" data-left="heart" onclick="selectMatch(this,'left')">忄</div>
+          <div class="match-item" data-left="eye" onclick="selectMatch(this,'left')">目</div>
+        </div>
+        <div>
+          <div class="match-item" data-right="heart" onclick="selectMatch(this,'right')">和心情有关</div>
+          <div class="match-item" data-right="eye" onclick="selectMatch(this,'right')">和眼睛有关</div>
+          <div class="match-item" data-right="water" onclick="selectMatch(this,'right')">和水有关</div>
+          <div class="match-item" data-right="sun" onclick="selectMatch(this,'right')">和太阳有关</div>
+        </div>
+      </div>
+      <div class="feedback" id="matchFeedback"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn secondary" onclick="nextQuiz()">下一题</button>
+      <button class="btn warn" onclick="resetAll()">重新开始</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="award">
+    <div class="certificate">
+      <div class="medal">🏅</div>
+      <h2>形声字小达人</h2>
+      <p>恭喜你完成《小青蛙》课后拓展学习！</p>
+      <p>你已经知道：<b>形旁能提示意思，声旁能提示读音。</b></p>
+      <p id="awardScore">当前得分：0</p>
+      <button class="btn" onclick="celebrate()">领取奖励</button>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="active" onclick="go('learn',this)">🐸 认字</button>
+  <button onclick="go('game',this)">🎮 闯关</button>
+  <button onclick="go('award',this)">🏅 奖励</button>
+</nav>
+
+<script>
+const words=[
+  {w:"清",py:"qīng",parts:["氵：和水有关","青：提示读音"],mean:"清水、清澈"},
+  {w:"晴",py:"qíng",parts:["日：和太阳有关","青：提示读音"],mean:"晴天、晴朗"},
+  {w:"情",py:"qíng",parts:["忄：和心有关","青：提示读音"],mean:"心情、感情"},
+  {w:"请",py:"qǐng",parts:["讠：和说话有关","青：提示读音"],mean:"请问、请求"},
+  {w:"睛",py:"jīng",parts:["目：和眼睛有关","青：提示读音"],mean:"眼睛、目不转睛"},
+  {w:"蜻",py:"qīng",parts:["虫：和昆虫有关","青：提示读音"],mean:"蜻蜓"},
+  {w:"精",py:"jīng",parts:["米：原和米粮有关","青：提示读音"],mean:"精神、精彩"},
+  {w:"静",py:"jìng",parts:["青：提示读音","争：部件"],mean:"安静、平静"}
+];
+let learned=new Set(JSON.parse(localStorage.getItem("learnedWords")||"[]"));
+let score=Number(localStorage.getItem("score")||0);
+const wordGrid=document.getElementById("wordGrid");
+words.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="word-card";
+  div.innerHTML=`<span class="tap">点我</span><div class="big-word">${item.w}</div><div class="pinyin">${item.py}</div><div class="parts">${item.parts.map(p=>`<span class="part">${p}</span>`).join("")}</div><div class="mean">${item.mean}</div>`;
+  div.onclick=()=>learnWord(item.w);
+  wordGrid.appendChild(div);
+});
+function speak(text){
+  if("speechSynthesis" in window){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="zh-CN";
+    u.rate=.85;
+    speechSynthesis.speak(u);
+  }
+}
+function learnWord(w){
+  learned.add(w);
+  localStorage.setItem("learnedWords",JSON.stringify([...learned]));
+  speak(w);
+  update();
+}
+function update(){
+  const percent=Math.round(learned.size/words.length*100);
+  document.getElementById("bar").style.width=percent+"%";
+  document.getElementById("progressText").innerText=percent+"%";
+  document.getElementById("scorePill").innerText="得分 "+score;
+  document.getElementById("awardScore").innerText="当前得分："+score;
+}
+function showSection(id,btn){
+  document.querySelectorAll("main section.panel").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  if(btn&&btn.classList.contains("tab"))btn.classList.add("active");
+}
+function go(id,btn){
+  showSection(id);
+  document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+const quizzes=[
+  {q:"“清”字的形旁是什么？",opts:["青","氵","日"],ans:1,why:"“清”和水有关，所以形旁是三点水。"},
+  {q:"“晴天”的“晴”和什么有关？",opts:["太阳、天气","眼睛","说话"],ans:0,why:"晴天有太阳，所以是日字旁。"},
+  {q:"“请问”的“请”为什么有言字旁？",opts:["和水有关","和说话有关","和昆虫有关"],ans:1,why:"请问要说话，所以有言字旁。"},
+  {q:"下面哪个字和眼睛有关？",opts:["睛","情","清"],ans:0,why:"“睛”是目字旁，和眼睛有关。"}
+];
+let qi=0;
+function renderQuiz(){
+  const q=quizzes[qi%quizzes.length];
+  document.getElementById("quizBox").innerHTML=`<div class="quiz-card show"><div class="question">${q.q}</div>${q.opts.map((o,i)=>`<button class="option" onclick="answer(${i},this)">${o}</button>`).join("")}<div class="feedback" id="quizFeedback"></div></div>`;
+}
+function answer(i,el){
+  const q=quizzes[qi%quizzes.length];
+  const buttons=el.parentElement.querySelectorAll(".option");
+  buttons.forEach(b=>b.disabled=true);
+  if(i===q.ans){el.classList.add("correct");score+=10;document.getElementById("quizFeedback").innerHTML="✅ 答对了！"+q.why;speak("答对了，你真棒");celebrate(16);}
+  else{el.classList.add("wrong");buttons[q.ans].classList.add("correct");document.getElementById("quizFeedback").innerHTML="再想想。"+q.why;speak("再想想");}
+  localStorage.setItem("score",score);update();
+}
+function nextQuiz(){qi++;renderQuiz();}
+let leftSel=null,rightSel=null,matchDone=0;
+function selectMatch(el,side){
+  if(el.classList.contains("done"))return;
+  document.querySelectorAll(`[data-${side}]`).forEach(x=>x.classList.remove("selected"));
+  el.classList.add("selected");
+  if(side==="left")leftSel=el;else rightSel=el;
+  if(leftSel&&rightSel){
+    const ok=leftSel.dataset.left===rightSel.dataset.right;
+    if(ok){
+      leftSel.classList.add("done");rightSel.classList.add("done");
+      leftSel.classList.remove("selected");rightSel.classList.remove("selected");
+      score+=5;matchDone++;
+      document.getElementById("matchFeedback").innerHTML="✅ 配对成功！";
+      if(matchDone===4){document.getElementById("matchFeedback").innerHTML="🎉 全部配对成功！";celebrate(24);}
+    }else{
+      document.getElementById("matchFeedback").innerHTML="❌ 不对哦，再试一次。";
+      setTimeout(()=>{leftSel&&leftSel.classList.remove("selected");rightSel&&rightSel.classList.remove("selected");},450);
+    }
+    leftSel=null;rightSel=null;localStorage.setItem("score",score);update();
+  }
+}
+function resetAll(){
+  learned=new Set();score=0;matchDone=0;localStorage.clear();
+  document.querySelectorAll(".match-item").forEach(x=>x.className="match-item");
+  renderQuiz();update();
+}
+function celebrate(n=40){
+  const box=document.getElementById("confetti");
+  for(let i=0;i<n;i++){
+    const c=document.createElement("i");
+    c.style.left=Math.random()*100+"%";
+    c.style.background=["#ffd84d","#19a66a","#58a6ff","#ff7aa2"][Math.floor(Math.random()*4)];
+    c.style.animationDelay=Math.random()*0.4+"s";
+    box.appendChild(c);
+    setTimeout(()=>c.remove(),2200);
+  }
+}
+renderQuiz();update();
+</script>
+</body>
+</html>
